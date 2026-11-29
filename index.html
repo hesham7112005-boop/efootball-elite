@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Efootball Elite</title>
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <img src="logo.jpg" alt="Efootball Elite" class="logo">
+  <h1 id="tName">Efootball Elite</h1>
+  <p class="sub">صفحة مختصة بـ بطولات بيس</p>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-t="info" class="on">🏆 معلومات</button>
+  <button data-t="reg">📝 التسجيل</button>
+  <button data-t="rounds">⚔️ الجولات</button>
+  <button data-t="results">📊 النتائج</button>
+  <button data-t="comments">💬 التعليقات</button>
+</nav>
+<main>
+<section id="info" class="pane on">
+  <div class="card"><h2>عن البطولة</h2>
+    <div class="grid">
+      <div class="stat"><span>📅 الموعد</span><b id="iDate">—</b></div>
+      <div class="stat"><span>🎁 الجائزة</span><b id="iPrize">—</b></div>
+      <div class="stat"><span>👥 اللاعبين</span><b id="iCount">0</b></div>
+      <div class="stat"><span>🔢 الحد الأقصى</span><b id="iMax">—</b></div>
+    </div>
+    <h3>القوانين</h3><p id="iRules" class="pre"></p>
+  </div>
+  <div class="card"><h2>📢 إعلانات</h2><div id="annList"></div></div>
+  <div class="card org"><h2>⚙️ إعدادات المنظّم</h2>
+    <label>اسم البطولة<input id="sName"></label>
+    <label>الموعد<input id="sDate"></label>
+    <label>الجائزة<input id="sPrize"></label>
+    <label>الحد الأقصى للاعبين<input id="sMax" type="number" min="2"></label>
+    <label>القوانين<textarea id="sRules" rows="4"></textarea></label>
+    <button class="btn" id="saveSet">حفظ</button>
+    <label>إعلان جديد<input id="sAnn"></label>
+    <button class="btn alt" id="addAnn">نشر الإعلان</button>
+  </div>
+  <details class="card" id="loginBox"><summary>🔐 دخول المنظّم</summary>
+    <form id="loginForm">
+      <label>الإيميل<input id="lEmail" type="email" required autocomplete="username"></label>
+      <label>الباسورد<input id="lPass" type="password" required autocomplete="current-password"></label>
+      <button class="btn" type="submit">دخول</button>
+    </form>
+  </details>
+  <div class="card org"><button class="btn alt" id="logout">تسجيل خروج المنظّم</button></div>
+</section>
+
+<section id="reg" class="pane">
+  <div class="card"><h2>تسجيل لاعب</h2>
+    <form id="regForm">
+      <label>الاسم<input id="rName" required maxlength="30"></label>
+      <label>ID اللعبة<input id="rId" required maxlength="30"></label>
+      <label>رقم واتساب (اختياري، بيظهر للمنظّم بس)<input id="rWa" inputmode="tel" maxlength="15" placeholder="01XXXXXXXXX"></label>
+      <label>صورة (اختياري)<input id="rPhoto" type="file" accept="image/*"></label>
+      <button class="btn" type="submit">سجّل</button>
+    </form>
+    <p class="note">مفيش باسورد بيتطلب. متكتبش بيانات حساب اللعبة. التسجيل بيتقفل بعد القرعة.</p>
+  </div>
+  <div class="card"><h2>اللاعبين</h2><div id="players"></div></div>
+</section>
+
+<section id="rounds" class="pane">
+  <div class="card"><h2>القرعة والجولات</h2>
+    <button class="btn org" id="draw">🎲 اعمل القرعة</button>
+    <div id="bracket"></div>
+  </div>
+</section>
+
+<section id="results" class="pane">
+  <div id="champ"></div>
+  <div class="card"><h2>نتايج المباريات</h2><div id="resList"></div></div>
+</section>
+
+<section id="comments" class="pane">
+  <div class="card"><h2>تعليق أو شكوى</h2>
+    <form id="cForm">
+      <label>الاسم<input id="cName" required maxlength="30"></label>
+      <label>النوع<select id="cType"><option>تعليق</option><option>شكوى للمنظّم</option></select></label>
+      <label>الرسالة<textarea id="cText" rows="3" required maxlength="300"></textarea></label>
+      <button class="btn" type="submit">إرسال</button>
+    </form>
+  </div>
+  <div class="card"><div id="cList"></div></div>
+</section>
+</main>
+<div id="toast"></div>
+<footer>© Efootball Elite · موقع غير رسمي وغير تابع لـ Konami</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
